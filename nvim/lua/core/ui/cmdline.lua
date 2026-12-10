@@ -1,14 +1,6 @@
 local M = {}
 
 function M.setup(ui2)
-  local function restore_cmdheight()
-    vim._with({
-      noautocmd = true
-    }, function()
-      vim.o.cmdheight = 0
-    end)
-  end
-
   local function style()
     local win = ui2.wins.cmd
 
@@ -33,43 +25,18 @@ function M.setup(ui2)
 
     vim.wo[win].winhighlight =
       "Normal:NormalFloat,FloatBorder:FloatBorder"
-
-    local pos = vim.fn.screenpos(win, 1, 1)
-
-    if pos.row > 0 then
-      vim.g.ui_cmdline_pos = {
-        pos.row,
-        pos.col - 1
-      }
-    end
   end
 
-  local cmdline_show = ui2.cmd.cmdline_show
-
-  ui2.cmd.cmdline_show = function(...)
-    cmdline_show(...)
-
-    restore_cmdheight()
-    style()
-  end
-
-  local cmdline_hide = ui2.cmd.cmdline_hide
-
-  ui2.cmd.cmdline_hide = function(...)
-    local result = cmdline_hide(...)
-
-    vim.g.ui_cmdline_pos = nil
-
-    return result
-  end
+  vim.api.nvim_create_autocmd("FileType", {
+    pattern = "cmd",
+    callback = style
+  })
 
   vim.api.nvim_create_autocmd("VimResized", {
-    callback = function()
-      if vim.fn.getcmdtype() ~= "" then
-        style()
-      end
-    end
+    callback = style
   })
+
+  style()
 end
 
 return M

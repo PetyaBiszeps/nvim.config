@@ -4,22 +4,22 @@ incline.setup({
   render = function(props)
     local result = {}
 
-    for severity = 1, 4 do
-      local level = vim.diagnostic.severity[severity]
+    local levels = {
+      "Error", "Warn", "Info", "Hint"
+    }
+    local counts = vim.diagnostic.count(props.buf)
+    local icons = require("jb.icons").diagnostic
 
-      local count = #vim.diagnostic.get(props.buf, {
-        severity = level
-      })
+
+    for severity = 1, 4 do
+      local count = counts[severity] or 0
 
       if count > 0 then
         table.insert(result, {
-          require("jb.icons").diagnostic[severity] .. " ",
-          group = "DiagnosticSign" .. level
+          icons[severity] .. " ",
+          group = "DiagnosticSign" .. levels[severity]
         })
-
-        table.insert(result, {
-          count .. " "
-        })
+        table.insert(result, count .. " ")
       end
     end
 
