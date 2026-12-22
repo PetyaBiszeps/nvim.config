@@ -77,6 +77,15 @@ vim.pack.add({
     name = "lualine.nvim",
     src = "https://github.com/nvim-lualine/lualine.nvim"
   }, {
+    name = "nui.nvim",
+    src = "https://github.com/MunifTanjim/nui.nvim"
+  }, {
+    name = "nvim-notify",
+    src = "https://github.com/rcarriga/nvim-notify"
+  }, {
+    name = "noice.nvim",
+    src = "https://github.com/folke/noice.nvim"
+  }, {
     name = "which-key.nvim",
     src = "https://github.com/folke/which-key.nvim"
   }, {

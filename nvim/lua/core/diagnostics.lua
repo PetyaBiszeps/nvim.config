@@ -6,7 +6,7 @@ vim.api.nvim_create_autocmd("CursorHold", {
   group = group,
 
   callback = function()
-    if vim.fn.pumvisible() ~= 0 then
+    if require("blink.cmp").is_menu_visible() then
       return
     end
 
