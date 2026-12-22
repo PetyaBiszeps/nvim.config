@@ -1,16 +1,15 @@
--- Foundation
 require("config.theme")
-require("config.treesitter")
 
--- Language Services
+-- Core
+require("config.treesitter")
 require("config.lsp")
 require("config.mason")
-require("config.conform")
 
 -- Editing
-require("config.completion")
+require("config.blink")
 require("config.autopairs")
 require("config.autotag")
+require("config.conform")
 
 -- Navigation & Workspace
 require("config.fzf")
@@ -25,7 +24,7 @@ require("config.diffbandit")
 -- UI
 require("config.icons")
 require("config.barbar")
-require("config.lualine")
 require("config.incline")
+require("config.lualine")
 require("config.whichkey")
 require("config.trouble")

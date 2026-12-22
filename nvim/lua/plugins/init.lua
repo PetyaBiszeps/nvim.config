@@ -3,17 +3,16 @@ if not vim.pack then
 end
 
 vim.pack.add({
-  -- Foundation
   {
     name = "jb.nvim",
     src = "https://github.com/nickkadutskyi/jb.nvim"
-  }, {
-    name = "nvim-treesitter",
-    src = "https://github.com/nvim-treesitter/nvim-treesitter"
   },
 
-  -- Language Services
+  -- Core
   {
+    name = "nvim-treesitter",
+    src = "https://github.com/nvim-treesitter/nvim-treesitter"
+  }, {
     name = "nvim-lspconfig",
     src = "https://github.com/neovim/nvim-lspconfig"
   }, {
@@ -22,9 +21,6 @@ vim.pack.add({
   }, {
     name = "mason-lspconfig.nvim",
     src = "https://github.com/mason-org/mason-lspconfig.nvim"
-  }, {
-    name = "conform.nvim",
-    src = "https://github.com/stevearc/conform.nvim"
   },
 
   -- Editing
@@ -38,6 +34,9 @@ vim.pack.add({
   }, {
     name = "nvim-ts-autotag",
     src = "https://github.com/windwp/nvim-ts-autotag"
+  }, {
+    name = "conform.nvim",
+    src = "https://github.com/stevearc/conform.nvim"
   },
 
   -- Navigation & Workspace
@@ -72,11 +71,11 @@ vim.pack.add({
     name = "barbar.nvim",
     src = "https://github.com/romgrk/barbar.nvim"
   }, {
-    name = "lualine.nvim",
-    src = "https://github.com/nvim-lualine/lualine.nvim"
-  }, {
     name = "incline.nvim",
     src = "https://github.com/b0o/incline.nvim"
+  }, {
+    name = "lualine.nvim",
+    src = "https://github.com/nvim-lualine/lualine.nvim"
   }, {
     name = "which-key.nvim",
     src = "https://github.com/folke/which-key.nvim"
